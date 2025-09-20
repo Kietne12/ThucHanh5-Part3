@@ -1,0 +1,33 @@
+<div class="container mt-5">
+  <div class="card shadow-sm p-4 mb-4">
+    <h2 class="mb-4"><%= product ? "Edit Product" : "Add Product" %></h2>
+    <form action="<%= product ? '/products/' + product._id + '?_method=PUT' : '/products' %>" method="post" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Name</label>
+        <input type="text" name="name" class="form-control" value="<%= product ? product.name : '' %>" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Price</label>
+        <input type="number" name="price" class="form-control" value="<%= product ? product.price : '' %>" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Quantity</label>
+        <input type="number" name="quantity" class="form-control" value="<%= product ? product.quantity : '' %>" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Supplier</label>
+        <select name="supplierId" class="form-select" required>
+          <% suppliers.forEach(supplier => { %>
+            <option value="<%= supplier._id %>" 
+              <%= product && product.supplierId && product.supplierId._id.toString() === supplier._id.toString() ? "selected" : "" %>>
+              <%= supplier.name %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-success"><%= product ? "Update" : "Create" %></button>
+      </div>
+    </form>
+  </div>
+</div>

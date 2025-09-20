@@ -1,0 +1,184 @@
+openapi: 3.0.0
+info:
+  title: Product - Supplier API
+  version: "1.0.0"
+  description: |
+    API cho ứng dụng quản lý Sản phẩm, Nhà cung cấp và Tài khoản người dùng.
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+
+tags:
+  - name: User
+    description: Đăng ký, đăng nhập, đăng xuất
+  - name: Product
+    description: CRUD sản phẩm
+  - name: Supplier
+    description: CRUD nhà cung cấp
+
+paths:
+  /auth/register:
+    get:
+      tags: [User]
+      summary: Hiển thị form đăng ký
+      responses:
+        "200":
+          description: Trang đăng ký
+    post:
+      tags: [User]
+      summary: Đăng ký người dùng mới
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                email:
+                  type: string
+                phone:
+                  type: string
+      responses:
+        "302":
+          description: Chuyển hướng sang trang đăng nhập
+
+  /auth/login:
+    get:
+      tags: [User]
+      summary: Hiển thị form đăng nhập
+      responses:
+        "200":
+          description: Trang đăng nhập
+    post:
+      tags: [User]
+      summary: Xác thực đăng nhập người dùng
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "302":
+          description: Chuyển hướng sang trang chủ khi đăng nhập thành công
+
+  /auth/logout:
+    get:
+      tags: [User]
+      summary: Đăng xuất người dùng
+      responses:
+        "302":
+          description: Chuyển hướng sang trang đăng nhập
+
+  /products:
+    get:
+      tags: [Product]
+      summary: Lấy danh sách tất cả sản phẩm
+      responses:
+        "200":
+          description: Danh sách sản phẩm
+    post:
+      tags: [Product]
+      summary: Thêm sản phẩm mới
+      responses:
+        "302":
+          description: Chuyển hướng về trang sản phẩm
+
+  /products/{id}:
+    get:
+      tags: [Product]
+      summary: Lấy thông tin sản phẩm theo ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        "200":
+          description: Trang chi tiết / form chỉnh sửa sản phẩm
+    put:
+      tags: [Product]
+      summary: Cập nhật sản phẩm
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        "302":
+          description: Chuyển hướng về trang sản phẩm
+    delete:
+      tags: [Product]
+      summary: Xóa sản phẩm
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        "302":
+          description: Xóa thành công và quay lại danh sách
+
+  /suppliers:
+    get:
+      tags: [Supplier]
+      summary: Lấy danh sách nhà cung cấp
+      responses:
+        "200":
+          description: Danh sách nhà cung cấp
+    post:
+      tags: [Supplier]
+      summary: Thêm nhà cung cấp mới
+      responses:
+        "302":
+          description: Quay về danh sách nhà cung cấp
+
+  /suppliers/{id}:
+    get:
+      tags: [Supplier]
+      summary: Lấy thông tin nhà cung cấp theo ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        "200":
+          description: Trang chỉnh sửa nhà cung cấp
+    put:
+      tags: [Supplier]
+      summary: Cập nhật nhà cung cấp
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        "302":
+          description: Quay về danh sách nhà cung cấp
+    delete:
+      tags: [Supplier]
+      summary: Xóa nhà cung cấp
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        "302":
+          description: Xóa thành công và quay lại danh sách
