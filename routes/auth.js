@@ -11,6 +11,8 @@ router.get("/login", ensureGuest, authController.getLogin);
 
 router.post("/login", authController.postLogin);
 
+router.
+
 router.get("/logout", authController.logout);
 
 
